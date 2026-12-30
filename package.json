@@ -10,7 +10,7 @@
     "predev": "node scripts/generar-iconos.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/generar-iconos.mjs",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "tipos": "tsc --noEmit",
     "lint": "eslint .",

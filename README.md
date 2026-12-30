@@ -59,6 +59,7 @@ los datos de arriba y el texto. La portada se dibuja sola; para usar una foto, a
 2. En hPanel, abre la web y conecta este repositorio de GitHub, rama `main`.
 3. Ajustes: Next.js, Node.js 24, npm, comando `build`, salida `.next` y carpeta raíz del repositorio.
 4. En **Variables de entorno**, copia las de `.env.example` con tus datos y vuelve a desplegar.
+   `build` usa Webpack (`next build --webpack`) porque Hostinger bloquea las conexiones locales que Turbopack necesita. `workerThreads` no lo evita: Next.js lo desactiva desde Node.js 24.13.1.
 
 Desde entonces, cada subida a `main` actualiza la web publicada.
 
