@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TarjetaProyecto } from "@/components/proyectos/TarjetaProyecto";
+import { ListaProyectos } from "@/components/proyectos/TarjetaProyecto";
 import { DiagramaPasos } from "@/components/servicios/DiagramaPasos";
+import { Ejemplos } from "@/components/servicios/Ejemplos";
 import { Escena } from "@/components/servicios/Escena";
 import { BotonAuditoria } from "@/components/ui/Boton";
 import { TituloSeccion } from "@/components/ui/Cabeza";
@@ -56,75 +57,27 @@ export default async function PaginaServicio({ params }: Propiedades) {
         </div>
       </section>
 
-      <section className="py-20 md:py-28" aria-labelledby="ejemplos">
+      <section className="pt-4 pb-20 md:pb-28" aria-labelledby="ejemplos">
         <div className="contenedor">
-          <TituloSeccion id="ejemplos">Ejemplos concretos</TituloSeccion>
-          <ul className="mt-12 border-t border-separador">
-            {servicio.ejemplos.map((e) => (
-              <li
-                key={e.titulo}
-                data-entra=""
-                className="grid gap-x-10 gap-y-3 border-b border-separador py-8 md:grid-cols-[1.25fr_1fr_1fr] md:items-start"
-              >
-                <div>
-                  <h3 className="t-bloque">{e.titulo}</h3>
-                  <p className="mt-1.5 text-[0.95rem]">{e.sector}</p>
-                </div>
-                <p>{e.que}</p>
-                <p className="text-plata">
-                  <span className="sr-only">Qué ganas: </span>
-                  {e.gana}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <TituloSeccion id="ejemplos">Así te lo solucionamos</TituloSeccion>
+          <Ejemplos ejemplos={servicio.ejemplos} />
         </div>
       </section>
 
       <FranjaAuditoria texto="¿Te encaja alguno? Te decimos gratis cómo sería en tu negocio." />
 
-      <section className="py-20 md:py-28" aria-labelledby="incluye">
-        <div className="contenedor grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-24">
-          <div>
-            <TituloSeccion id="incluye">Qué incluye</TituloSeccion>
-            <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
-              {servicio.incluye.map((punto) => (
-                <li key={punto} className="flex items-start gap-4 border-t border-separador py-5 text-plata">
-                  <span aria-hidden="true" className="mt-3 h-px w-5 shrink-0 rotate-[-40deg] bg-plata" />
-                  {punto}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <dl className="self-start border-l border-plata pl-7">
-            <dt className="font-titular text-[1.05rem] text-plata">Plazo</dt>
-            <dd className="mt-2 text-lg">{servicio.plazo}</dd>
-            {servicio.precio && (
-              <>
-                <dt className="mt-8 font-titular text-[1.05rem] text-plata">Precio</dt>
-                <dd className="mt-2 text-lg">{servicio.precio}</dd>
-              </>
-            )}
-          </dl>
-        </div>
-      </section>
-
       {relacionados.length > 0 && (
-        <section className="pb-24" aria-labelledby="relacionado">
+        <section className="py-20 md:py-24" aria-labelledby="relacionado">
           <div className="contenedor">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <TituloSeccion id="relacionado">
-                {relacionados.length === 1 ? "Un proyecto real" : "Proyectos relacionados"}
+                Ya lo hemos hecho
               </TituloSeccion>
               <Link href="/proyectos" className="enlace py-2">
                 Ver todos los proyectos
               </Link>
             </div>
-            <div className={`mt-10 grid gap-6 ${relacionados.length > 1 ? "lg:grid-cols-2" : "max-w-3xl"}`}>
-              {relacionados.map((p) => (
-                <TarjetaProyecto key={p.slug} proyecto={p} />
-              ))}
-            </div>
+            <ListaProyectos proyectos={relacionados} />
           </div>
         </section>
       )}

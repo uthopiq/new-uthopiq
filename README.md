@@ -26,8 +26,8 @@ Si el email falla, el visitante llega igual al calendario de Cal.com.
 | --- | --- |
 | Teléfono, email, redes, calendario y **datos legales** | `src/config/sitio.ts` |
 | Textos de inicio y preguntas frecuentes | `src/content/inicio.ts` |
-| Servicios | `src/content/servicios.ts` |
-| Proyectos | `src/content/proyectos.ts` |
+| Servicios, y su problema y solución en inicio | `src/content/servicios.ts` |
+| Proyectos (el primero de cada servicio sale en inicio) | `src/content/proyectos.ts` |
 | Auditoría gratis | `src/content/auditoria.ts` |
 | Sobre nosotros | `src/content/nosotros.ts` |
 | Artículos del blog (un archivo por artículo) | `src/content/blog/` |

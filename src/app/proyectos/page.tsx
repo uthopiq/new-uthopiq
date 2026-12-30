@@ -35,7 +35,7 @@ export default function PaginaProyectos() {
           fichas={proyectos.map((p) => ({
             slug: p.slug,
             servicio: p.servicio,
-            tarjeta: <TarjetaProyecto proyecto={p} nivel="h2" className="h-full" />,
+            tarjeta: <TarjetaProyecto proyecto={p} />,
           }))}
         />
       </section>

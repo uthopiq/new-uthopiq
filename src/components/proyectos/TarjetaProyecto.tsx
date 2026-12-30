@@ -1,68 +1,85 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { IconoServicio } from "@/components/servicios/IconoServicio";
 import type { Proyecto } from "@/content/proyectos";
 import { buscarServicio } from "@/content/servicios";
 import { capturasDe } from "@/lib/material";
-import { Esquema } from "./Esquema";
+import { Distintivo } from "./Distintivo";
 
-/** La imagen crece hasta ser la cabecera de la ficha gracias al nombre compartido. */
-export function ImagenProyecto({ proyecto, cabecera = false }: { proyecto: Proyecto; cabecera?: boolean }) {
+const Demo = () => <span className="rounded border border-plata px-2 text-plata">Demo</span>;
+
+/** Todas las tarjetas son iguales; cambian el dibujo y el icono según el tipo de proyecto. */
+export function TarjetaProyecto({ proyecto }: { proyecto: Proyecto }) {
   const [captura] = capturasDe(proyecto.slug);
   return (
-    <ViewTransition name={`proyecto-${proyecto.slug}`} share="crece" default="none">
-      <div className={`relative overflow-hidden bg-carta ${cabecera ? "tarjeta aspect-[16/10] lg:aspect-[16/8]" : "aspect-[16/10]"}`}>
-        {captura && !cabecera ? (
+    <article className="tarjeta tarjeta-viva group flex h-full flex-col">
+      <div className="relative aspect-[16/7] overflow-hidden rounded-t-[9px] border-b border-separador">
+        {captura ? (
           <Image
             src={captura}
             alt={`Captura de ${proyecto.titulo}`}
             fill
-            sizes="(min-width: 64rem) 50vw, 100vw"
+            sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 50vw, 100vw"
             className="object-cover object-top"
           />
         ) : (
-          <Esquema proyecto={proyecto} />
+          <Distintivo slug={proyecto.servicio} />
         )}
       </div>
-    </ViewTransition>
-  );
-}
-
-export function TarjetaProyecto({
-  proyecto,
-  nivel: Titulo = "h3",
-  className = "",
-}: {
-  proyecto: Proyecto;
-  nivel?: "h2" | "h3";
-  className?: string;
-}) {
-  return (
-    <article
-      className={`tarjeta tarjeta-viva group flex flex-col @4xl:grid @4xl:grid-cols-[1.5fr_1fr] @4xl:items-center ${className}`}
-    >
-      <div className="overflow-hidden rounded-t-[9px] border-b border-separador @4xl:rounded-l-[9px] @4xl:rounded-tr-none @4xl:border-r @4xl:border-b-0">
-        <ImagenProyecto proyecto={proyecto} />
-      </div>
-      <div className="flex grow flex-col p-6 md:p-7 @4xl:p-10">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-          <span>{proyecto.cliente}</span>
-          <span aria-hidden="true" className="h-3 w-px rotate-[40deg] bg-gris" />
-          <span>{buscarServicio(proyecto.servicio)?.nombre}</span>
-          {proyecto.demo && (
-            <span className="rounded border border-plata px-2 py-0.5 text-plata">Demo</span>
-          )}
+      <div className="flex grow flex-col p-6">
+        <p className="flex flex-wrap items-center gap-2.5 text-sm">
+          <IconoServicio slug={proyecto.servicio} className="size-[1.1rem] text-plata" />
+          {buscarServicio(proyecto.servicio)?.nombre}
+          {proyecto.demo && <Demo />}
         </p>
-        <Titulo className="t-bloque mt-4">
+        <h2 className="mt-3 text-[1.02rem] leading-relaxed">
           <Link
             href={`/proyectos/${proyecto.slug}`}
             className="after:absolute after:inset-0 after:z-[1] after:rounded-[inherit] hover:text-blanco"
           >
             {proyecto.titulo}
           </Link>
-        </Titulo>
-        <p className="mt-3">{proyecto.resultado}</p>
+        </h2>
+        <p className="mt-2 text-[0.98rem]">{proyecto.resultado}</p>
+        <p className="mt-auto pt-4 text-sm">{proyecto.cliente}</p>
       </div>
     </article>
+  );
+}
+
+/** Lista de proyectos en una línea cada uno, para las páginas donde no son lo principal. */
+export function ListaProyectos({ proyectos }: { proyectos: Proyecto[] }) {
+  return (
+    <ul className="mt-8 border-b border-separador">
+      {proyectos.map((p) => (
+        <li
+          key={p.slug}
+          data-entra=""
+          className="fila-proyecto group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-5 border-t border-separador py-6 md:grid-cols-[auto_1fr_1.2fr_auto] md:gap-x-8"
+        >
+          <span className="grid size-11 place-items-center rounded-boton border border-borde text-plata transition-colors group-hover:border-plata group-hover:text-blanco">
+            <IconoServicio slug={p.servicio} />
+          </span>
+          <div>
+            <h3 className="text-[1rem] leading-relaxed md:text-[1.1rem]">
+              <Link href={`/proyectos/${p.slug}`} className="after:absolute after:inset-0 hover:text-blanco">
+                {p.titulo}
+              </Link>
+            </h3>
+            <p className="mt-1 flex flex-wrap items-center gap-2.5 text-sm">
+              {p.cliente}
+              {p.demo && <Demo />}
+            </p>
+          </div>
+          <p className="max-md:hidden">{p.resultado}</p>
+          <ArrowUpRight
+            aria-hidden="true"
+            strokeWidth={1.5}
+            className="size-5 text-plata transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

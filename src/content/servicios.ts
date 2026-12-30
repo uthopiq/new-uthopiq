@@ -7,25 +7,40 @@ export const slugsServicio = [
 
 export type SlugServicio = (typeof slugsServicio)[number];
 
-interface Ejemplo {
+export type IdEjemplo =
+  | "banco"
+  | "citas"
+  | "panel"
+  | "equipo"
+  | "reservas"
+  | "consultas"
+  | "whatsapp"
+  | "interno";
+
+export interface Ejemplo {
+  /** Elige el dibujo animado: ver src/components/servicios/Ilustracion.tsx */
+  id: IdEjemplo;
   titulo: string;
   sector: string;
   que: string;
-  gana: string;
+  antes: string;
+  ahora: string;
+  /** Cálculo orientativo con las cifras a la vista. No son datos de clientes. */
+  cuenta: string;
 }
 
 export interface Servicio {
   slug: SlugServicio;
   nombre: string;
   tarjeta: string;
+  /** Sección de inicio: qué le pasa al cliente y cómo lo resolvemos. */
+  problema: string;
+  solucion: string;
   titular: string;
   subtitulo: string;
   queEs: string;
   pasos: [string, string, string];
   ejemplos: Ejemplo[];
-  incluye: string[];
-  plazo: string;
-  precio?: string;
   seo: { titulo: string; descripcion: string };
 }
 
@@ -34,6 +49,8 @@ export const servicios: Servicio[] = [
     slug: "automatizaciones",
     nombre: "Automatizaciones",
     tarjeta: "Las tareas repetitivas se hacen solas.",
+    problema: "Pierdes horas en tareas repetitivas",
+    solucion: "Conectamos tus programas y el trabajo repetitivo se hace solo.",
     titular: "Deja de hacer a mano lo que puede hacerse solo",
     subtitulo: "Conectamos tus programas para que el trabajo repetitivo se haga solo.",
     queEs: "Una automatización conecta tus programas y hace por ti las tareas que repites cada día.",
@@ -44,37 +61,24 @@ export const servicios: Servicio[] = [
     ],
     ejemplos: [
       {
-        titulo: "Facturas que se guardan solas",
-        sector: "Gestorías y autónomos",
-        que: "Cada factura que llega por email va sola a su carpeta.",
-        gana: "Dejas de archivar a mano.",
-      },
-      {
+        id: "banco",
         titulo: "Facturas cruzadas con el banco",
         sector: "Pymes con muchos cobros y pagos",
-        que: "Comparamos tus facturas con los movimientos del banco.",
-        gana: "Ves qué está pagado sin revisar línea a línea.",
+        que: "Cada factura se empareja sola con su movimiento del banco.",
+        antes: "Repasas el extracto línea a línea.",
+        ahora: "Solo miras las que no cuadran.",
+        cuenta: "Con 100 facturas al mes y 2 minutos por factura, son más de 3 horas menos al mes.",
       },
       {
-        titulo: "Recordatorios de citas y cobros",
-        sector: "Clínicas, academias y servicios",
-        que: "Se envía un aviso antes de la cita o del vencimiento.",
-        gana: "Menos plantones y menos cobros olvidados.",
-      },
-      {
-        titulo: "Respuestas en WhatsApp y email",
-        sector: "Cualquier negocio con clientes",
-        que: "Las preguntas habituales se contestan al momento.",
-        gana: "Respondes a tiempo sin estar pegado al móvil.",
+        id: "citas",
+        titulo: "Recordatorios de citas",
+        sector: "Clínicas, peluquerías, academias y talleres",
+        que: "Tu cliente recibe un aviso antes de la cita y confirma con un mensaje.",
+        antes: "Llamas o escribes a cada cliente, uno a uno.",
+        ahora: "El aviso sale solo y ves quién ha confirmado.",
+        cuenta: "Con 15 citas al día y 2 minutos por aviso, es media hora menos cada día.",
       },
     ],
-    incluye: [
-      "Revisión de tus procesos",
-      "Montaje con los programas que ya usas",
-      "Pruebas antes de activarlo",
-      "Te enseñamos a usarlo en 30 minutos",
-    ],
-    plazo: "2-4 semanas.",
     seo: {
       titulo: "Automatización para empresas en Alicante",
       descripcion:
@@ -85,43 +89,32 @@ export const servicios: Servicio[] = [
     slug: "apps-y-software",
     nombre: "Apps y software",
     tarjeta: "Software hecho a medida de cómo trabajas.",
+    problema: "Tus datos están en mil sitios",
+    solucion: "Creamos una app a tu medida que lo reúne todo en un solo sitio.",
     titular: "La herramienta exacta que tu negocio necesita",
     subtitulo: "Apps y paneles hechos a medida, sin pagar por funciones que no usas.",
     queEs: "Es un software creado solo para tu negocio, con lo que necesitas y nada más.",
     pasos: ["Tus datos, repartidos", "Una app hecha a medida", "Todo en un solo sitio"],
     ejemplos: [
       {
-        titulo: "App de gestión financiera",
-        sector: "Fábricas y pymes",
-        que: "Facturas y movimientos del banco juntos.",
-        gana: "Sabes cómo va tu dinero de un vistazo.",
-      },
-      {
+        id: "panel",
         titulo: "Panel con todos tus datos",
-        sector: "Cualquier negocio",
-        que: "Reúne los datos de tus programas en un único panel.",
-        gana: "Dejas de saltar de herramienta en herramienta.",
+        sector: "Cualquier negocio que use varios programas",
+        que: "Ventas, facturas, citas y stock juntos en una sola pantalla.",
+        antes: "Abres cuatro programas para saber cómo vas.",
+        ahora: "Lo ves todo de un vistazo.",
+        cuenta: "Si juntar los datos te lleva 10 minutos al día, son más de 3 horas menos al mes.",
       },
       {
+        id: "equipo",
         titulo: "App interna para tu equipo",
-        sector: "Equipos de trabajo",
-        que: "Organiza pedidos, tareas o turnos.",
-        gana: "Menos mensajes y menos errores.",
-      },
-      {
-        titulo: "Buscador de productos",
-        sector: "Tiendas con mucho catálogo",
-        que: "Tus clientes encuentran el producto en segundos.",
-        gana: "Más ventas y menos consultas.",
+        sector: "Talleres, obras, almacenes y equipos de trabajo",
+        que: "Pedidos, tareas y turnos en una app que todos llevan en el móvil.",
+        antes: "Papeles, llamadas y mensajes que se pierden.",
+        ahora: "Cada uno sabe qué le toca y qué está hecho.",
+        cuenta: "Con 5 personas y 10 minutos al día cada una, son más de 4 horas menos a la semana.",
       },
     ],
-    incluye: [
-      "Diseño pensado para tu forma de trabajar",
-      "Desarrollo y pruebas",
-      "Conexión con tus programas actuales",
-      "Formación para tu equipo",
-    ],
-    plazo: "Te lo confirmamos en la auditoría.",
     seo: {
       titulo: "Apps y software a medida en Alicante",
       descripcion:
@@ -132,6 +125,8 @@ export const servicios: Servicio[] = [
     slug: "webs",
     nombre: "Webs",
     tarjeta: "Una web rápida que consigue contactos.",
+    problema: "Tu web no te trae clientes",
+    solucion: "Hacemos webs rápidas y claras, pensadas para que te contacten.",
     titular: "Una web que trae clientes, no solo que queda bonita",
     subtitulo: "Webs rápidas, pensadas para el móvil y para que te contacten.",
     queEs: "Tu escaparate en internet: claro, rápido y hecho para convertir visitas en clientes.",
@@ -142,48 +137,36 @@ export const servicios: Servicio[] = [
     ],
     ejemplos: [
       {
-        titulo: "Web corporativa",
+        id: "reservas",
+        titulo: "Web con reservas",
+        sector: "Peluquerías, clínicas, restaurantes y servicios",
+        que: "Tus clientes eligen día y hora desde el móvil.",
+        antes: "Coges cada cita por teléfono.",
+        ahora: "Las reservas entran solas, también de noche.",
+        cuenta: "Con 10 reservas al día y 3 minutos por llamada, es media hora menos al teléfono cada día.",
+      },
+      {
+        id: "consultas",
+        titulo: "Web que trae consultas",
         sector: "Pymes y negocios locales",
-        que: "Tu empresa, tus servicios y tu contacto en un sitio claro.",
-        gana: "Más confianza y más consultas.",
-      },
-      {
-        titulo: "Tienda online",
-        sector: "Comercios y marcas",
-        que: "Vendes por internet con pago seguro.",
-        gana: "Tu tienda abierta las 24 horas.",
-      },
-      {
-        titulo: "Página de reservas o citas",
-        sector: "Peluquerías, clínicas y servicios",
-        que: "Tus clientes reservan solos desde el móvil.",
-        gana: "Menos llamadas y una agenda más llena.",
-      },
-      {
-        titulo: "Landing para una campaña",
-        sector: "Negocios que hacen anuncios",
-        que: "Una página única para tu anuncio u oferta.",
-        gana: "Más contactos por cada euro de publicidad.",
+        que: "Quien te busca entiende qué haces y te escribe en segundos.",
+        antes: "Explicas lo mismo en cada llamada.",
+        ahora: "Te escriben sabiendo ya lo que ofreces.",
+        cuenta: "Con 5 llamadas al día de 4 minutos, son 20 minutos menos cada día.",
       },
     ],
-    incluye: [
-      "Diseño profesional adaptado a móvil",
-      "Hosting rápido y certificado SSL",
-      "Mantenimiento técnico mensual",
-      "Formulario de contacto",
-    ],
-    plazo: "7 días laborables.",
-    precio: "Desde 29,99 €/mes, con hosting y mantenimiento incluidos. Permanencia de 1 año.",
     seo: {
       titulo: "Diseño web para negocios en Alicante",
       descripcion:
-        "Webs rápidas y pensadas para el móvil, listas en 7 días laborables. Desde 29,99 €/mes con hosting y mantenimiento incluidos.",
+        "Webs rápidas y pensadas para el móvil, listas en 7 días laborables y con el mantenimiento resuelto. Pide tu auditoría gratis.",
     },
   },
   {
     slug: "asistentes-ia",
     nombre: "Asistentes con IA",
     tarjeta: "Atienden a tus clientes mientras tú trabajas.",
+    problema: "No contestas a tiempo a tus clientes",
+    solucion: "Un asistente con IA responde y coge reservas por ti, a cualquier hora.",
     titular: "Atiende a tus clientes 24/7 sin estar pendiente del móvil",
     subtitulo: "Un asistente que responde dudas y coge reservas por ti.",
     queEs:
@@ -195,31 +178,24 @@ export const servicios: Servicio[] = [
     ],
     ejemplos: [
       {
+        id: "whatsapp",
         titulo: "Asistente de WhatsApp",
-        sector: "Tiendas y servicios",
-        que: "Contesta horarios, precios y preguntas frecuentes.",
-        gana: "Dejas de repetir lo mismo cien veces.",
+        sector: "Tiendas, hostelería y servicios",
+        que: "Contesta horarios, precios y dudas habituales al momento.",
+        antes: "Repites las mismas respuestas todo el día.",
+        ahora: "Solo atiendes lo que de verdad te necesita.",
+        cuenta: "Con 20 mensajes al día y minuto y medio por respuesta, es media hora menos cada día.",
       },
       {
-        titulo: "Bot que coge reservas",
-        sector: "Restaurantes, peluquerías y clínicas",
-        que: "Reserva citas por chat sin que lo atiendas tú.",
-        gana: "Agenda llena sin pasar el día al teléfono.",
-      },
-      {
-        titulo: "Asistente interno",
-        sector: "Equipos y empresas",
-        que: "Tu equipo le pregunta y responde con los datos de tu empresa.",
-        gana: "Menos tiempo buscando documentos.",
+        id: "interno",
+        titulo: "Asistente para tu equipo",
+        sector: "Empresas con muchos documentos",
+        que: "Tu equipo pregunta y la respuesta sale de vuestros propios documentos.",
+        antes: "Buscáis entre carpetas y correos.",
+        ahora: "Preguntáis y sale la respuesta, con su documento.",
+        cuenta: "Con 4 personas y 10 minutos de búsqueda al día, son más de 3 horas menos a la semana.",
       },
     ],
-    incluye: [
-      "Respuestas basadas en tu información",
-      "Conexión con WhatsApp o con tu web",
-      "Pruebas antes de activarlo",
-      "Ajustes después del arranque",
-    ],
-    plazo: "Te lo confirmamos en la auditoría.",
     seo: {
       titulo: "Asistentes con IA para negocios en Alicante",
       descripcion:

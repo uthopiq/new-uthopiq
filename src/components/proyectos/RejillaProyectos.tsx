@@ -12,8 +12,6 @@ export function RejillaProyectos({ filtros, fichas }: Propiedades) {
   const rejilla = useRef<HTMLUListElement>(null);
   const [filtro, setFiltro] = useState("todos");
   const visibles = fichas.filter((f) => filtro === "todos" || f.servicio === filtro);
-  // Con un número impar, la primera ficha ocupa toda la fila para no dejar un hueco.
-  const ancha = visibles.length % 2 ? visibles[0]?.slug : undefined;
 
   async function filtrar(valor: string) {
     if (valor === filtro) return;
@@ -54,13 +52,9 @@ export function RejillaProyectos({ filtros, fichas }: Propiedades) {
       <p aria-live="polite" className="sr-only">
         {visibles.length === 1 ? "1 proyecto" : `${visibles.length} proyectos`}
       </p>
-      <ul ref={rejilla} className="relative mt-10 grid gap-6 lg:grid-cols-2">
+      <ul ref={rejilla} className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {fichas.map((f) => (
-          <li
-            key={f.slug}
-            hidden={!visibles.includes(f)}
-            className={`@container ${f.slug === ancha ? "lg:col-span-2" : ""}`}
-          >
+          <li key={f.slug} hidden={!visibles.includes(f)}>
             {f.tarjeta}
           </li>
         ))}

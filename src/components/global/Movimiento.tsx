@@ -7,7 +7,7 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { seguirScroll } from "@/lib/animaciones/hoja";
 import {
   abrirCierre,
@@ -15,10 +15,12 @@ import {
   encenderPasos,
   entradas,
   escenasSueltas,
-  ordenarProblemas,
+  ilustraciones,
   revelarTitulares,
-  serviciosFijados,
+  solucionesFijadas,
+  solucionesSueltas,
 } from "@/lib/animaciones/secciones";
+import { scrollSuave } from "@/lib/scroll";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, DrawSVGPlugin, MorphSVGPlugin);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -47,8 +49,6 @@ function porTurnos(contexto: gsap.Context, pasos: (() => void | (() => void))[])
 
 /** Todas las animaciones ligadas al scroll. Se crean y se limpian en cada página. */
 export default function Movimiento({ ruta }: { ruta: string }) {
-  const lenis = useRef<Lenis | null>(null);
-
   // Scroll suave solo con ratón: en el móvil el del sistema ya es el mejor.
   useEffect(() => {
     const medios = gsap.matchMedia();
@@ -57,11 +57,11 @@ export default function Movimiento({ ruta }: { ruta: string }) {
       const avanzar = (tiempo: number) => suave.raf(tiempo * 1000);
       suave.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(avanzar);
-      lenis.current = suave;
+      scrollSuave.actual = suave;
       return () => {
         gsap.ticker.remove(avanzar);
         suave.destroy();
-        lenis.current = null;
+        scrollSuave.actual = null;
       };
     });
     return () => medios.revert();
@@ -69,8 +69,9 @@ export default function Movimiento({ ruta }: { ruta: string }) {
 
   useGSAP(
     () => {
-      // Al cambiar de página se descarta la inercia que quedara de la anterior.
-      lenis.current?.scrollTo(window.scrollY, { immediate: true, force: true });
+      // Al cambiar de página se olvidan la inercia y la posición de la anterior.
+      // Tiene que ser reset(): scrollTo() ignora el salto al inicio que hace Next.js.
+      scrollSuave.actual?.reset();
 
       const medios = gsap.matchMedia();
       medios.add("(prefers-reduced-motion: no-preference)", (contexto) =>
@@ -78,24 +79,24 @@ export default function Movimiento({ ruta }: { ruta: string }) {
           seguirScroll,
           entradas,
           revelarTitulares,
-          ordenarProblemas,
           encenderPasos,
           abrirCierre,
-          () => escenasSueltas("[data-escena-suelta]"),
+          escenasSueltas,
+          ilustraciones,
         ]),
       );
 
-      const fija = "(min-width: 64rem) and (min-height: 38rem)";
+      const fija = "(min-width: 64rem) and (min-height: 40rem)";
       medios.add(`${fija} and (prefers-reduced-motion: no-preference)`, () =>
-        serviciosFijados((y) =>
-          lenis.current
-            ? lenis.current.scrollTo(y, { duration: 0.9 })
+        solucionesFijadas((y) =>
+          scrollSuave.actual
+            ? scrollSuave.actual.scrollTo(y, { duration: 0.9 })
             : window.scrollTo({ top: y, behavior: "smooth" }),
         ),
       );
       medios.add(
-        "(prefers-reduced-motion: no-preference) and (max-width: 63.99rem), (prefers-reduced-motion: no-preference) and (max-height: 37.99rem)",
-        () => escenasSueltas("[data-servicio] [data-escena]"),
+        "(prefers-reduced-motion: no-preference) and (max-width: 63.99rem), (prefers-reduced-motion: no-preference) and (max-height: 39.99rem)",
+        () => solucionesSueltas(),
       );
       medios.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () =>
         botonesMagneticos(),

@@ -46,22 +46,3 @@ export function TarjetaArticulo({
     </article>
   );
 }
-
-/** Fila compacta: miniatura, datos y título. */
-export function FilaArticulo({ articulo }: { articulo: Articulo }) {
-  return (
-    <article className="group relative grid grid-cols-[7rem_1fr] items-center gap-5 border-t border-separador py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
-      <div className="overflow-hidden rounded-lg border border-separador">
-        <PortadaArticulo articulo={articulo} />
-      </div>
-      <div>
-        <Datos articulo={articulo} />
-        <h3 className="mt-2.5 text-[0.95rem] leading-relaxed sm:text-[1.1rem]">
-          <Link href={`/blog/${articulo.slug}`} className="after:absolute after:inset-0 hover:text-blanco">
-            {articulo.titulo}
-          </Link>
-        </h3>
-      </div>
-    </article>
-  );
-}

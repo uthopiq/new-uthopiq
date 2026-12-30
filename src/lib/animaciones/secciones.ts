@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { lineaDeEscena } from "./escena";
+import { lineaDeEjemplo, lineaDeEscena, lineaDeFicha } from "./escena";
 
 const todos = <T extends Element = HTMLElement>(selector: string, dentro: ParentNode = document) =>
   Array.from(dentro.querySelectorAll<T>(selector));
@@ -53,43 +53,15 @@ export function entradas() {
   });
 }
 
-/** Problemas: las piezas sueltas se ordenan cuando la hoja las cruza. */
-export function ordenarProblemas() {
-  const seccion = document.querySelector<HTMLElement>("[data-problemas]");
-  if (!seccion) return;
-  const columnas = todos("[data-columna]", seccion);
-  const ancho = window.innerWidth;
-  const linea = gsap.timeline({
-    scrollTrigger: { trigger: seccion, start: "top 68%", end: "top 2%", scrub: 0.5 },
-  });
-  columnas.forEach((columna, c) => {
-    todos("[data-pieza]", columna).forEach((pieza, i) => {
-      // Dispersión fija: siempre la misma, para que parezca colocada y no aleatoria.
-      const lado = (i + c) % 2 ? 1 : -1;
-      linea.from(
-        pieza,
-        {
-          x: lado * ancho * (0.1 + ((i * 7 + c * 3) % 5) * 0.045),
-          y: ((i * 5 + c * 4) % 7) * 34 - 90,
-          rotation: lado * (18 + ((i * 11 + c * 5) % 4) * 13),
-          duration: 0.5,
-          ease: "power2.inOut",
-        },
-        0.05 + c * 0.14 + i * 0.03,
-      );
-    });
-    linea.from(todos("[data-texto]", columna), { opacity: 0.6, duration: 0.3 }, 0.35 + c * 0.14);
-  });
-}
-
-/** Servicios en escritorio: una escena fijada que avanza con el scroll. */
-export function serviciosFijados(irA: (y: number) => void) {
-  const pista = document.querySelector<HTMLElement>(".servicios-pista");
+/** Soluciones en escritorio: una escena fijada que avanza con el scroll. */
+export function solucionesFijadas(irA: (y: number) => void) {
+  const pista = document.querySelector<HTMLElement>(".soluciones-pista");
   if (!pista) return;
   const fichas = todos("[data-servicio]", pista);
   const botones = todos<HTMLButtonElement>("[data-paso-servicio]", pista);
-  const barra = pista.querySelector("[data-progreso]");
-  const TURNO = 3.4;
+  const barras = todos("[data-progreso]", pista);
+  /** Lo que dura cada servicio: unas 4 unidades de animación y el resto para leer. */
+  const TURNO = 5.2;
 
   const marcar = (indice: number) =>
     botones.forEach((b, i) =>
@@ -108,23 +80,21 @@ export function serviciosFijados(irA: (y: number) => void) {
   });
   fichas.forEach((ficha, i) => {
     const inicio = i * TURNO;
-    const escena = ficha.querySelector("[data-escena]");
-    if (i > 0) linea.fromTo(ficha, { opacity: 0 }, { opacity: 1, duration: 0.18 }, inicio);
-    linea.set(ficha, { pointerEvents: "auto" }, inicio + 0.15);
-    if (escena) linea.add(lineaDeEscena(escena), inicio + (i ? 0.1 : 0));
+    if (i > 0) linea.fromTo(ficha, { opacity: 0 }, { opacity: 1, duration: 0.25 }, inicio);
+    linea.set(ficha, { pointerEvents: "auto" }, inicio + 0.2);
+    linea.add(lineaDeFicha(ficha), inicio);
+    if (barras[i]) linea.from(barras[i], { scaleX: 0, ease: "none", duration: TURNO }, inicio);
     if (i < fichas.length - 1) {
-      linea.to(ficha, { opacity: 0, duration: 0.18 }, inicio + TURNO - 0.16);
-      linea.set(ficha, { pointerEvents: "none" }, inicio + TURNO - 0.15);
+      linea.to(ficha, { opacity: 0, duration: 0.25 }, inicio + TURNO - 0.25);
+      linea.set(ficha, { pointerEvents: "none" }, inicio + TURNO - 0.2);
     }
   });
-  linea.to({}, { duration: 0.01 }, fichas.length * TURNO);
-  if (barra) linea.from(barra, { scaleX: 0, ease: "none", duration: fichas.length * TURNO }, 0);
   marcar(0);
 
   const irAlPaso = (i: number) => {
     const { top, height } = pista.getBoundingClientRect();
     const recorrido = height - window.innerHeight;
-    irA(window.scrollY + top + recorrido * ((i + 0.72) / fichas.length));
+    irA(window.scrollY + top + recorrido * ((i + 0.85) / fichas.length));
   };
   const limpiezas = [
     ...botones.map((boton, i) => {
@@ -144,14 +114,36 @@ export function serviciosFijados(irA: (y: number) => void) {
   return () => limpiezas.forEach((limpiar) => limpiar());
 }
 
-/** Escenas sueltas (servicios en móvil y cabecera de cada servicio): se montan al verse. */
-export function escenasSueltas(selector: string) {
-  for (const escena of todos<SVGElement>(selector)) {
-    // Se monta poco antes de verse, para no hacer todo el trabajo al cargar.
-    let linea: gsap.core.Timeline | undefined;
-    const montar = () => (linea ??= lineaDeEscena(escena).pause(0));
-    ScrollTrigger.create({ trigger: escena, start: "top 170%", once: true, onEnter: montar });
-    ScrollTrigger.create({ trigger: escena, start: "top 78%", once: true, onEnter: () => montar().play() });
+/** Monta la animación poco antes de verse, para no hacer todo el trabajo al cargar. */
+function alVerse(pieza: Element, inicio: string, crear: () => gsap.core.Timeline) {
+  let linea: gsap.core.Timeline | undefined;
+  const montar = () => (linea ??= crear().pause(0));
+  ScrollTrigger.create({ trigger: pieza, start: "top 170%", once: true, onEnter: montar });
+  ScrollTrigger.create({ trigger: pieza, start: inicio, once: true, onEnter: () => montar().play() });
+}
+
+/** Escena de cabecera de cada servicio. */
+export function escenasSueltas() {
+  for (const escena of todos("[data-escena-suelta]")) alVerse(escena, "top 78%", () => lineaDeEscena(escena));
+}
+
+/** Soluciones en móvil: cada ficha se resuelve sola al llegar a ella. */
+export function solucionesSueltas() {
+  for (const ficha of todos("[data-servicio]")) alVerse(ficha, "top 48%", () => lineaDeFicha(ficha));
+}
+
+/** Ilustraciones de los ejemplos: se repiten cada vez que vuelven a la pantalla. */
+export function ilustraciones() {
+  for (const dibujo of todos("[data-ilustracion]")) {
+    const linea = lineaDeEjemplo(dibujo);
+    const repetir = () => linea.restart();
+    ScrollTrigger.create({
+      trigger: dibujo,
+      start: "top 72%",
+      end: "bottom 15%",
+      onEnter: repetir,
+      onEnterBack: repetir,
+    });
   }
 }
 

@@ -48,7 +48,9 @@ const tramo = (p: number, desde: number, hasta: number) =>
  * Dónde debe estar la hoja en cada tipo de sección.
  * Dentro, `p` va de 0 (la sección asoma por abajo) a 1 (termina de salir por arriba).
  */
-function poseDeSeccion(tipo: string | undefined, caja: DOMRect, ancho: number, alto: number): Pose {
+function poseDeSeccion(seccion: HTMLElement, caja: DOMRect, ancho: number, alto: number): Pose {
+  const { hoja: tipo } = seccion.dataset;
+  const turnos = Number(seccion.dataset.turnos ?? 1);
   const p = (alto - caja.top) / (alto + caja.height);
   const movil = ancho < 768;
 
@@ -75,9 +77,12 @@ function poseDeSeccion(tipo: string | undefined, caja: DOMRect, ancho: number, a
         opacidad: (movil ? 0.3 : 0.85) * (1 - tramo(sale, 0.4, 1)),
       };
     }
-    case "problemas": {
-      // Cruza la pantalla de abajo a la izquierda hacia arriba a la derecha.
-      const cruza = tramo(p, 0.24, 0.6);
+    case "soluciones": {
+      // Cruza la pantalla al llegar y, con la sección fijada, en cada cambio de servicio.
+      const fijada = ancho >= 1024 && alto >= 640;
+      const avance = fijada ? (-caja.top / (caja.height - alto)) * turnos : -caja.top / alto;
+      const cambio = fijada ? Math.min(turnos - 1, Math.max(0, Math.round(avance))) : 0;
+      const cruza = tramo(avance - cambio, cambio ? -0.1 : -0.55, cambio ? 0.12 : 0.08);
       return {
         x: mezcla(-1.05, 1.05, cruza),
         y: mezcla(0.6, -0.55, cruza),
@@ -113,7 +118,7 @@ export function poseObjetivo(secciones: HTMLElement[]): Pose {
   for (const seccion of secciones) {
     const caja = seccion.getBoundingClientRect();
     if (caja.top >= alto || caja.bottom <= 0) continue;
-    const pose = poseDeSeccion(seccion.dataset.hoja, caja, ancho, alto);
+    const pose = poseDeSeccion(seccion, caja, ancho, alto);
     if (pose.opacidad > elegida.opacidad) elegida = pose;
   }
   return elegida;

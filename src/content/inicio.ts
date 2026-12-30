@@ -16,26 +16,20 @@ export const chat = {
   avisos: ["Cita guardada en tu agenda", "Recordatorio programado"],
 } as const;
 
-export const problemas = [
-  { tipo: "facturas", texto: "Pierdes horas en tareas repetitivas" },
-  { tipo: "mensajes", texto: "No contestas a tiempo a tus clientes" },
-  { tipo: "hojas", texto: "Tus datos están en mil sitios" },
-  { tipo: "web", texto: "Tu web no te trae clientes" },
-] as const;
+export const soluciones = {
+  titulo: "¿Te suena? Tiene solución",
+  cierre: "¿Y a ti, qué te quita tiempo?",
+  cierreTexto: "Cuéntanos el problema de tu negocio y te decimos gratis cómo lo resolveríamos.",
+};
 
 export const pasosTrabajo = [
   { titulo: "Auditoría gratis", texto: "30 minutos, sin compromiso." },
-  { titulo: "Propuesta", texto: "Te decimos qué, cuándo y cuánto." },
-  { titulo: "Lo construimos", texto: "Tú solo nos das la información." },
-  { titulo: "Pagas cuando te convence", texto: "Solo si apruebas el resultado." },
+  { titulo: "Propuesta", texto: "Te decimos qué, cuándo y cuánto. Si te encaja, pagas la primera parte." },
+  { titulo: "Lo construimos", texto: "Te lo vamos enseñando y lo ajustamos contigo." },
+  { titulo: "Entrega", texto: "Lo revisamos juntos y pagas el resto." },
 ];
 
 export const preguntas = [
-  {
-    pregunta: "¿Cuánto cuesta?",
-    respuesta:
-      "Las webs, desde 29,99 €/mes con hosting y mantenimiento. En automatizaciones, apps y asistentes te damos un precio orientativo en la auditoría.",
-  },
   {
     pregunta: "¿Necesito saber de tecnología?",
     respuesta: "No. Nosotros lo montamos todo y te enseñamos a usarlo en 30 minutos.",
@@ -43,12 +37,12 @@ export const preguntas = [
   {
     pregunta: "¿Cuánto se tarda?",
     respuesta:
-      "Automatizaciones: 2-4 semanas. Webs: 7 días laborables. Apps y asistentes: te lo confirmamos en la auditoría.",
+      "Las webs, 7 días laborables. Las automatizaciones, apps y asistentes dependen de cada caso: te lo decimos en la auditoría.",
   },
   {
     pregunta: "¿Y si no me convence el resultado?",
     respuesta:
-      "Solo pagas cuando apruebas el resultado. Si algo no te convence, lo ajustamos contigo.",
+      "Lo vamos ajustando contigo mientras lo creamos y no damos ningún paso importante sin tu consentimiento. Si al terminar aún hay algo que no te convence, hacemos una última reunión para ajustar los detalles que falten antes de la entrega y del último pago.",
   },
   {
     pregunta: "¿Funciona con los programas que ya uso?",

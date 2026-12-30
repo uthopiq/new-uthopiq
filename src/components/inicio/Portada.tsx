@@ -53,9 +53,9 @@ function MovilPortada() {
   );
 }
 
-/** Segundos en los que aparece cada mensaje y cada aviso. */
-const TIEMPOS = [0.9, 2.7, 4.6, 6.4];
-const TIEMPOS_AVISOS = [7.5, 8.3];
+/** Segundos en los que aparece cada mensaje y cada aviso. Todo sale antes de 6, contando la carga. */
+const TIEMPOS = [0.2, 1, 1.9, 2.8];
+const TIEMPOS_AVISOS = [3.3, 3.7];
 const retraso = (segundos: number) => ({ "--retraso": `${segundos}s` }) as CSSProperties;
 
 function Chat() {

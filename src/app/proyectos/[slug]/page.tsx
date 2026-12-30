@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ImagenProyecto, TarjetaProyecto } from "@/components/proyectos/TarjetaProyecto";
+import { Esquema } from "@/components/proyectos/Esquema";
+import { ListaProyectos } from "@/components/proyectos/TarjetaProyecto";
+import { IconoServicio } from "@/components/servicios/IconoServicio";
 import { BotonAuditoria } from "@/components/ui/Boton";
 import { TituloSeccion } from "@/components/ui/Cabeza";
 import { FranjaAuditoria, LlamadaFinal } from "@/components/ui/LlamadaFinal";
@@ -53,28 +55,29 @@ export default async function FichaProyecto({ params }: Propiedades) {
               { nombre: proyecto.titulo, ruta: `/proyectos/${proyecto.slug}` },
             ]}
           />
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
             <div>
-              <h1 className="t-pagina metal max-w-3xl">{proyecto.titulo}</h1>
-              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-                {proyecto.cliente}
+              <h1 className="t-pagina metal">{proyecto.titulo}</h1>
+              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
                 {servicio && (
                   <>
-                    <span aria-hidden="true" className="h-3 w-px rotate-[40deg] bg-gris" />
+                    <IconoServicio slug={servicio.slug} className="size-5 text-plata" />
                     <Link href={`/servicios/${servicio.slug}`} className="enlace">
                       {servicio.nombre}
                     </Link>
+                    <span aria-hidden="true" className="h-3 w-px rotate-[40deg] bg-gris" />
                   </>
                 )}
+                {proyecto.cliente}
                 {proyecto.demo && (
                   <span className="rounded border border-plata px-2 py-0.5 text-sm text-plata">Demo</span>
                 )}
               </p>
+              <BotonAuditoria className="mt-9" />
             </div>
-            <BotonAuditoria className="shrink-0 self-start lg:self-auto" />
-          </div>
-          <div className="mt-12">
-            <ImagenProyecto proyecto={proyecto} cabecera />
+            <div className="tarjeta aspect-[16/10] overflow-hidden">
+              <Esquema proyecto={proyecto} />
+            </div>
           </div>
         </div>
       </section>
@@ -118,11 +121,7 @@ export default async function FichaProyecto({ params }: Propiedades) {
       <section className="py-20 md:py-28" aria-labelledby="otros">
         <div className="contenedor">
           <TituloSeccion id="otros">Otros proyectos</TituloSeccion>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {otros.map((p) => (
-              <TarjetaProyecto key={p.slug} proyecto={p} />
-            ))}
-          </div>
+          <ListaProyectos proyectos={otros} />
         </div>
       </section>
       <LlamadaFinal />

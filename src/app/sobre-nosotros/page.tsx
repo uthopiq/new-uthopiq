@@ -12,7 +12,7 @@ import { metadatos } from "@/lib/seo";
 export const metadata: Metadata = metadatos({
   titulo: "Sobre nosotros: agencia de IA en Alicante",
   descripcion:
-    "Somos una agencia de Alicante que crea automatizaciones, apps, webs y asistentes con IA para pymes. Claro, sin tecnicismos.",
+    "Somos una agencia de Alicante que crea automatizaciones, apps, webs y asistentes con IA para pymes y negocios locales. Claro, sin tecnicismos.",
   ruta: "/sobre-nosotros",
 });
 
@@ -45,25 +45,19 @@ export default function SobreNosotros() {
       )}
 
       <section className="py-20 md:py-32" aria-label="Cómo somos">
-        <div className="contenedor grid gap-14 lg:grid-cols-12">
-          <p data-entra="" className="text-2xl leading-relaxed text-plata md:text-3xl md:leading-relaxed lg:col-span-7">
+        <div className="contenedor">
+          <p data-entra="" className="max-w-3xl text-2xl leading-relaxed text-plata md:text-3xl md:leading-relaxed">
             {nosotros.trato}
-          </p>
-          <p
-            data-entra=""
-            className="border-l border-plata pl-7 text-xl leading-relaxed text-plata lg:col-span-4 lg:col-start-9 lg:mt-40"
-          >
-            {nosotros.garantia}
           </p>
         </div>
       </section>
 
       <FranjaAuditoria texto="30 minutos para saber qué puedes dejar de hacer a mano." />
 
-      <section className="py-20 md:py-32" aria-labelledby="por-que-pymes">
+      <section className="py-20 md:py-32" aria-labelledby="por-que">
         <div className="contenedor grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <TituloSeccion id="por-que-pymes">Por qué pymes</TituloSeccion>
-          <p className="max-w-2xl text-xl leading-relaxed">{nosotros.porQuePymes}</p>
+          <TituloSeccion id="por-que">Por qué pymes y negocios locales</TituloSeccion>
+          <p className="max-w-2xl text-xl leading-relaxed">{nosotros.porQue}</p>
         </div>
       </section>
       <LlamadaFinal />

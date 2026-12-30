@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { SlugServicio } from "@/content/servicios";
+import { Caos } from "./Caos";
+import { Factura, Hecho } from "./piezas";
 
 /*
  * Una escena por servicio, dibujada en 520 × 400. Aquí está el resultado final;
@@ -11,22 +13,6 @@ import type { SlugServicio } from "@/content/servicios";
 
 const texto = { fontSize: 19, fill: "#d0d4dd" } as const;
 const tenue = { fontSize: 17, fill: "#a7aeb9" } as const;
-
-const Factura = ({ x, y }: { x: number; y: number }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <path d="M0 0H52L70 18V92H0Z" fill="url(#plata)" />
-    <path d="M52 0V18H70Z" fill="#5f6774" />
-    <path d="M13 36H56M13 50H56M13 64H38" stroke="#2a3038" strokeWidth="3" />
-  </g>
-);
-
-/** Marca de "hecho": un círculo de plata con el visto dentro. `x` e `y` son su centro. */
-const Hecho = ({ x, y }: { x: number; y: number }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r="17" fill="url(#plata)" />
-    <path d="M-8 0l6 6 10-12" stroke="#07090c" strokeWidth="2.5" />
-  </g>
-);
 
 const escenas: Record<SlugServicio, ReactNode> = {
   automatizaciones: (
@@ -45,7 +31,7 @@ const escenas: Record<SlugServicio, ReactNode> = {
         <text x="246" y="314" {...tenue}>Guardadas solas</text>
         <Hecho x={462} y={304} />
       </g>
-      <text x="24" y="190" {...tenue}>Tu email</text>
+      <g data-desde="0,0"><text x="24" y="190" {...tenue}>Tu email</text></g>
     </>
   ),
   "apps-y-software": (
@@ -141,6 +127,7 @@ export function Escena({ slug, suelta = false }: { slug: SlugServicio; suelta?: 
       className="h-auto w-full overflow-visible"
       {...(suelta ? { "data-escena-suelta": "" } : { "data-escena": "" })}
     >
+      {!suelta && <Caos slug={slug} />}
       {escenas[slug]}
     </svg>
   );

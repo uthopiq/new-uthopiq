@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Cabecera } from "@/components/global/Cabecera";
 import { Fondo } from "@/components/global/Fondo";
 import { Hoja } from "@/components/global/Hoja";
+import { InicioArriba } from "@/components/global/InicioArriba";
 import { Pie } from "@/components/global/Pie";
 import { WhatsappFlotante } from "@/components/global/WhatsappFlotante";
 import { BotonWhatsapp } from "@/components/ui/Boton";
@@ -52,6 +53,7 @@ export default function Plantilla({ children }: { children: ReactNode }) {
         </a>
         <Fondo />
         <Hoja />
+        <InicioArriba />
         <Cabecera
           logo={<Logo className="w-[7.8rem] sm:w-40" />}
           servicios={servicios.map((s) => ({
