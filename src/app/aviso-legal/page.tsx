@@ -46,7 +46,7 @@ export default function AvisoLegal() {
 
       <h2>Precios e información comercial</h2>
       <p>
-        Los precios y plazos que se muestran son orientativos. Las condiciones definitivas de cada servicio son las
+        Los plazos y los cálculos de ahorro que se muestran son orientativos. Las condiciones definitivas de cada servicio son las
         que figuran en la propuesta que se envía y se acepta por escrito. La auditoría gratuita no obliga a
         contratar.
       </p>

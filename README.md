@@ -9,7 +9,6 @@ npm install        # solo la primera vez
 npm run dev        # para trabajar: http://localhost:3000
 ```
 
-En este modo se ven las marcas `[PENDIENTE]`, que nunca salen en la web publicada.
 Para verla como la verán tus clientes: `npm run build` y luego `npm start`.
 
 ## Email del formulario

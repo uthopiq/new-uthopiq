@@ -4,5 +4,5 @@ interface Video {
   titulo: string;
 }
 
-/** Vídeos verticales (9:16) del carrusel de inicio. Vacío = la sección no sale en producción. */
+/** Vídeos verticales (9:16) del carrusel de inicio. Vacío = la sección no sale. */
 export const videos: Video[] = [];

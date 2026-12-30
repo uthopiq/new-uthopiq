@@ -4,8 +4,6 @@ import path from "node:path";
 
 const publico = path.join(/* turbopackIgnore: true */ process.cwd(), "public");
 
-export const enDesarrollo = process.env.NODE_ENV === "development";
-
 /** Comprueba si el cliente ya ha dejado un archivo en public/. */
 export const existe = (ruta: string) => existsSync(path.join(publico, ruta));
 

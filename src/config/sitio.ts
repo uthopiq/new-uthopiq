@@ -17,8 +17,7 @@ export const sitio = {
 } as const;
 
 /**
- * Datos legales obligatorios. Mientras estén vacíos, en desarrollo se ve
- * [PENDIENTE] y en producción la línea no aparece.
+ * Datos legales obligatorios. La línea que esté vacía no aparece en la web.
  */
 export const datosLegales = {
   razonSocial: "",

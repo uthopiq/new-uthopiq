@@ -4,7 +4,6 @@ import { BotonAuditoria } from "@/components/ui/Boton";
 import { TituloSeccion } from "@/components/ui/Cabeza";
 import { FranjaAuditoria, LlamadaFinal } from "@/components/ui/LlamadaFinal";
 import { Pagina } from "@/components/ui/Pagina";
-import { Pendiente } from "@/components/ui/Pendiente";
 import { nosotros } from "@/content/nosotros";
 import { primeraQueExista } from "@/lib/material";
 import { metadatos } from "@/lib/seo";
@@ -27,7 +26,7 @@ export default function SobreNosotros() {
         </div>
       </section>
 
-      {foto ? (
+      {foto && (
         <div className="contenedor">
           <Image
             src={foto}
@@ -37,10 +36,6 @@ export default function SobreNosotros() {
             sizes="(min-width: 80rem) 76rem, 100vw"
             className="tarjeta aspect-video w-full object-cover"
           />
-        </div>
-      ) : (
-        <div className="contenedor empty:hidden">
-          <Pendiente>Foto del equipo en public/equipo.jpg (1600 × 900)</Pendiente>
         </div>
       )}
 

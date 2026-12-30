@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { datosLegales } from "@/config/sitio";
 import { fechaLarga } from "@/lib/texto";
 import { Pagina } from "./Pagina";
-import { Pendiente } from "./Pendiente";
 
 export function PaginaLegal({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -16,17 +15,15 @@ export function PaginaLegal({ titulo, children }: { titulo: string; children: Re
   );
 }
 
-/** Lista de datos. Los que faltan se avisan en desarrollo y desaparecen en producción. */
+/** Lista de datos. Los que faltan no se muestran. */
 export function DatosTitular({ datos }: { datos: [etiqueta: string, valor: string][] }) {
   return (
     <ul>
       {datos.map(([etiqueta, valor]) =>
-        valor ? (
+        valor && (
           <li key={etiqueta}>
             <strong>{etiqueta}:</strong> {valor}
           </li>
-        ) : (
-          <Pendiente key={etiqueta}>{`${etiqueta}: rellenar en src/config/sitio.ts`}</Pendiente>
         ),
       )}
     </ul>

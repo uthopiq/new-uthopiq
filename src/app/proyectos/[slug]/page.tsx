@@ -11,7 +11,6 @@ import { FranjaAuditoria, LlamadaFinal } from "@/components/ui/LlamadaFinal";
 import { MarcoNavegador } from "@/components/ui/Marcos";
 import { Migas } from "@/components/ui/Migas";
 import { Pagina } from "@/components/ui/Pagina";
-import { Pendiente } from "@/components/ui/Pendiente";
 import { buscarProyecto, proyectos } from "@/content/proyectos";
 import { buscarServicio } from "@/content/servicios";
 import { capturasDe } from "@/lib/material";
@@ -91,7 +90,7 @@ export default async function FichaProyecto({ params }: Propiedades) {
             </div>
           ))}
         </div>
-        {capturas.length > 0 ? (
+        {capturas.length > 0 && (
           <ul className="mt-20 grid gap-8 lg:grid-cols-2">
             {capturas.map((captura, i) => (
               <li key={captura} className={i === 0 ? "lg:col-span-2" : ""}>
@@ -109,10 +108,6 @@ export default async function FichaProyecto({ params }: Propiedades) {
               </li>
             ))}
           </ul>
-        ) : (
-          <div className="mt-10 empty:hidden">
-            <Pendiente>{`Capturas en public/proyectos/${proyecto.slug}/1.webp, 2.webp…`}</Pendiente>
-          </div>
         )}
       </section>
 
