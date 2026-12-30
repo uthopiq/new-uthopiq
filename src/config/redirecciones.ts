@@ -9,6 +9,9 @@ const articulosAntiguos: Record<string, string[]> = {
     "zapier-make-comparativa",
     "automatizacion-finanzas",
     "onboarding-clientes-automatico",
+    "5-automatizaciones-para-ahorrar-tiempo",
+    "automatizar-whatsapp-business",
+    "automatizar-gestion-citas",
   ],
   "desarrollo-web": [
     "web-orientada-conversion",
@@ -19,6 +22,8 @@ const articulosAntiguos: Record<string, string[]> = {
     "diseno-mobile-first",
     "accesibilidad-web-a11y",
     "futuro-desarrollo-web-nocode",
+    "senales-de-que-tu-web-necesita-un-rediseno",
+    "por-que-mi-web-carga-lenta",
   ],
   "inteligencia-artificial": [
     "ia-generativa-creacion-contenido",
@@ -36,6 +41,7 @@ const articulosAntiguos: Record<string, string[]> = {
     "core-web-vitals",
     "seo-para-youtube",
     "busqueda-por-voz-seo",
+    "seo-local-para-pymes",
   ],
 };
 
@@ -69,6 +75,7 @@ export const redirecciones: Redirect[] = [
   permanente("/onboarding", "/auditoria-gratis"),
   permanente("/personaliza-tu-plan", "/auditoria-gratis"),
   permanente(`/${IDIOMA}/:pagina(onboarding|gracias)`, "/auditoria-gratis"),
+  permanente(`/${IDIOMA}/clientes`, "/proyectos"),
   permanente(`/${IDIOMA}/saas/:resto*`, "/"),
   permanente(`/${IDIOMA}`, "/"),
   temporal("/servicios", "/#servicios"),

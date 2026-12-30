@@ -54,12 +54,14 @@ Copia un archivo de `src/content/blog/`, cámbiale el nombre (será su direcció
 los datos de arriba y el texto. La portada se dibuja sola; para usar una foto, añade
 `foto: "/blog/mi-foto.webp"` a los datos y deja la imagen en `public/blog/`.
 
-## Publicar
+## Publicar en Hostinger
 
 1. Rellena los datos legales en `src/config/sitio.ts` y revisa los textos legales.
-2. Sube el proyecto a un repositorio de GitHub e impórtalo en Vercel (u otro servicio compatible con Next.js).
-3. Copia allí las variables de `.env.local`.
-4. Conecta el dominio `uthopiq.com`.
+2. En hPanel, abre la web y conecta este repositorio de GitHub, rama `main`.
+3. Ajustes: Next.js, Node.js 24, npm, comando `build`, salida `.next` y carpeta raíz del repositorio.
+4. En **Variables de entorno**, copia las de `.env.example` con tus datos y vuelve a desplegar.
+
+Desde entonces, cada subida a `main` actualiza la web publicada.
 
 ## Comprobaciones
 
